@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>दुर्गा पूजा की शुभकामनाएँ!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Devanagari', 'Hind Siliguri', sans-serif;
+            background: linear-gradient(135deg, #f7d9d9, #ffebeb); /* Light pinkish gradient */
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+        .wish-card {
+            background-color: #ffffff;
+            padding: 25px;
+            margin: 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            max-width: 400px; /* Mobile-friendly width */
+            width: 90%;
+            box-sizing: border-box;
+            border: 2px solid #ff69b4; /* Pink border */
+            position: relative;
+            overflow: hidden; /* For decorative elements */
+        }
+        .wish-card::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            /* Optional: light background pattern */
+            /* background: url('https://i.ibb.co/v4bJ57n/mandala-bg.png') repeat center center; */
+            opacity: 0.05;
+            z-index: 0;
+        }
+        .content-wrapper {
+            position: relative;
+            z-index: 1; /* Ensure content is above background pattern */
+        }
+        .user-name {
+            font-size: 2.2em;
+            font-weight: 700;
+            color: #8b0000; /* Dark red */
+            margin-bottom: 20px;
+            animation: slideInFromTop 1s ease-out forwards;
+            position: relative; /* For animation */
+        }
+        .durga-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border: 3px solid #ffd700; /* Gold border */
+            animation: fadeInScale 1.5s ease-out forwards;
+        }
+        .wish-message {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #444;
+            margin-bottom: 25px;
+            animation: slideInFromBottom 1s ease-out forwards;
+            animation-delay: 0.5s; /* Delay message animation */
+            opacity: 0; /* Initially hidden for animation */
+        }
+        .signature {
+            font-size: 1em;
+            font-weight: 600;
+            color: #8b0000;
+            margin-top: 20px;
+            animation: fadeIn 2s ease-out forwards;
+            animation-delay: 1s; /* Delay signature animation */
+            opacity: 0;
+        }
+
+        /* Share Section */
+        .share-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed #ff69b4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            animation: fadeIn 2.5s ease-out forwards;
+            animation-delay: 1.5s;
+            opacity: 0;
+        }
+        .share-section input[type="text"] {
+            width: 80%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1em;
+            text-align: center;
+        }
+        .share-section button {
+            background-color: #ff69b4; /* Pink share button */
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        .share-section button:hover {
+            background-color: #e05c9f;
+        }
+        .share-message {
+            font-size: 0.9em;
+            color: #555;
+            margin-top: 10px;
+        }
+        /* Animations */
+        @keyframes slideInFromTop {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes slideInFromBottom {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive adjustments for 9:16 aspect ratio */
+        @media (max-width: 480px) and (max-height: 800px) { /* Common phone portrait */
+            body { padding: 10px; }
+            .wish-card {
+                width: 95%;
+                margin: 10px;
+                padding: 20px;
+            }
+            .user-name { font-size: 1.8em; margin-bottom: 15px; }
+            .durga-image { margin-bottom: 20px; }
+            .wish-message { font-size: 1em; margin-bottom: 20px; }
+            .signature { font-size: 0.9em; }
+            .share-section input[type="text"] { width: 90%; }
+            .share-section button { padding: 8px 15px; font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wish-card">
+        <div class="content-wrapper">
+            <!-- User Name -->
+            <h1 class="user-name" id="displayUserName"></h1>
+
+            <!-- Durga Puja Image - YOU NEED TO REPLACE THIS URL -->
+            <img src="https://i.postimg.cc/sXwTy9pZ/IMG-20250926-215144.jpg" alt="दुर्गा माँ" class="durga-image">
+
+            <!-- Hindi Wish Message -->
+            <p class="wish-message">
+                माँ दुर्गा आपके जीवन को सुख, शांति, समृद्धि और खुशियों से भर दें।
+                यह दुर्गा पूजा आपके लिए नई उम्मीदें और नए अवसर लेकर आए।
+                शुभ दुर्गा पूजा! जय माता दी!
+            </p>
+
+            <!-- Signature/Sender -->
+            <p class="signature">
+                आपको और आपके परिवार को
+                <br>
+                <span id="senderSignature"></span> की ओर से!
+            </p>
+
+            <!-- Share Section -->
+            <div class="share-section">
+                <p>यह शुभकामना संदेश अपने नाम से शेयर करें:</p>
+                <input type="text" id="sharerNameInput" placeholder="अपना नाम यहाँ दर्ज करें" aria-label="अपना नाम शेयर करने के लिए दर्ज करें">
+                <button id="shareButton">शेयर करें</button>
+                <p id="shareFeedback" class="share-message"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Function to get query parameter from URL
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        // Get recipient's name from URL, e.g., yourpage.com/wish.html?name=Rahul
+        const recipientName = getQueryParam('name');
+        const displayUserNameEl = document.getElementById('displayUserName');
+
+        if (recipientName) {
+            displayUserNameEl.textContent = `${recipientName} को दुर्गा पूजा की हार्दिक शुभकामनाएँ!`;
+        } else {
+            displayUserNameEl.textContent = `आपको दुर्गा पूजा की हार्दिक शुभकामनाएँ!`;
+        }
+
+        // Get sender's name from URL, or use default
+        const senderNameParam = getQueryParam('sender');
+        const senderSignatureEl = document.getElementById('senderSignature');
+        const defaultSender = 'Maurya Jee'; // The original creator's name
+
+        if (senderNameParam) {
+            senderSignatureEl.textContent = senderNameParam;
+        } else {
+            senderSignatureEl.textContent = defaultSender;
+        }
+
+        // Share functionality
+        const sharerNameInput = document.getElementById('sharerNameInput');
+        const shareButton = document.getElementById('shareButton');
+        const shareFeedback = document.getElementById('shareFeedback');
+
+        shareButton.addEventListener('click', async () => {
+            const sharerName = sharerNameInput.value.trim();
+
+            if (!sharerName) {
+                shareFeedback.textContent = 'कृपया शेयर करने के लिए अपना नाम दर्ज करें।';
+                shareFeedback.style.color = 'red';
+                return;
+            }
+
+            // Construct the base URL without any existing query parameters
+            const baseUrl = window.location.origin + window.location.pathname;
+            const shareableLink = `${baseUrl}?sender=${encodeURIComponent(sharerName)}`;
+
+            try {
+                if (navigator.share) {
+                    // Use Web Share API if available
+                    await navigator.share({
+                        title: 'दुर्गा पूजा की शुभकामनाएँ!',
+                        text: `आपको और आपके परिवार को ${sharerName} की ओर से दुर्गा पूजा की हार्दिक शुभकामनाएँ!`,
+                        url: shareableLink,
+                    });
+                    shareFeedback.textContent = 'संदेश सफलतापूर्वक शेयर किया गया!';
+                    shareFeedback.style.color = 'green';
+                } else {
+                    // Fallback for browsers that don't support Web Share API
+                    await navigator.clipboard.writeText(shareableLink);
+                    shareFeedback.textContent = 'लिंक कॉपी कर लिया गया है! इसे शेयर करें।';
+                    shareFeedback.style.color = 'green';
+                }
+            } catch (error) {
+                console.error('Share failed:', error);
+                shareFeedback.textContent = 'शेयर करने में त्रुटि हुई। कृपया पुनः प्रयास करें।';
+                shareFeedback.style.color = 'red';
+            }
+        });
+    </script>
+</body>
+</html>
